@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1d33" />
+  <title>CitaFácil · Ingresar o crear cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main id="contenido" class="site-main">
+    <div class="auth-wrap">
+      <aside class="auth-aside">
+        <div class="auth-map" aria-hidden="true">
+          <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g stroke-width="6" stroke-linecap="round" opacity="0.5">
+              <path d="M-20 220 H200 L260 160 H620" stroke="#2b56d6" />
+              <path d="M-20 520 H160 L240 600 H620" stroke="#1e8567" />
+              <path d="M170 -20 V300 L240 370 V820" stroke="#cf2736" />
+              <path d="M430 -20 V260 L380 310 V820" stroke="#b57800" />
+            </g>
+            <g fill="#0a1d33" stroke="#f2eee3" stroke-width="4">
+              <circle cx="260" cy="160" r="10" />
+              <circle cx="240" cy="600" r="10" />
+              <circle cx="240" cy="370" r="10" />
+              <circle cx="380" cy="310" r="10" />
+            </g>
+          </svg>
+        </div>
+        <div>
+          <p class="auth-pitch">Reserva con la calma de un sistema ordenado.</p>
+          <p>Tu ruta de atención, clara de principio a fin. Entra o crea tu cuenta para reservar en minutos.</p>
+          <div class="auth-points">
+            <span class="auth-point"><span id="p-shield"></span> Tus datos se guardan solo en este dispositivo.</span>
+            <span class="auth-point"><span id="p-access"></span> Letra grande, contraste y lectura en voz alta.</span>
+            <span class="auth-point"><span id="p-lock"></span> Sesión simulada con fines académicos.</span>
+          </div>
+        </div>
+        <p style="font-size:var(--fs-xs);color:var(--on-riser-faint)">Centro de Salud de Primer Nivel · Sede Central</p>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-card">
+          <a href="index.html" class="auth-back">&larr; Volver al inicio</a>
+          <h1>Bienvenido a CitaFácil</h1>
+          <p>Ingresa con tu DNI, crea una cuenta nueva o accede como admisión.</p>
+
+          <div class="segmented" role="tablist" aria-label="Tipo de acceso">
+            <button role="tab" data-tab="ingresar" aria-selected="true" aria-controls="form-ingresar">Ingresar</button>
+            <button role="tab" data-tab="registro" aria-selected="false" aria-controls="form-registro">Crear cuenta</button>
+            <button role="tab" data-tab="admision" aria-selected="false" aria-controls="form-admision">Admisión</button>
+          </div>
+
+          <!-- INGRESAR -->
+          <form class="auth-form is-active" data-form="ingresar" id="form-ingresar" role="tabpanel" novalidate>
+            <div class="field">
+              <label class="field-label" for="dni-ingreso">DNI</label>
+              <input class="input" id="dni-ingreso" name="dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos" autocomplete="username" />
+              <span class="field-error" role="alert"></span>
+            </div>
+            <button class="btn btn-primary btn-block mt-4" type="submit">Ingresar</button>
+            <div class="auth-divider">Cuentas de prueba</div>
+            <div class="demo-row">
+              <button type="button" class="demo-chip" data-dni="12345678">12345678 · Rosa</button>
+              <button type="button" class="demo-chip" data-dni="87654321">87654321 · Juan</button>
+              <button type="button" class="demo-chip" data-dni="11223344">11223344 · Lucía</button>
+            </div>
+            <p class="text-sm muted mt-4">¿No tienes cuenta? <a href="#registro" data-goto="registro" style="color:var(--l-cobalto);font-weight:600;text-decoration:underline">Crea una aquí</a>.</p>
+          </form>
+
+          <!-- REGISTRO -->
+          <form class="auth-form" data-form="registro" id="form-registro" role="tabpanel" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="reg-dni">DNI</label>
+                <input class="input" id="reg-dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos" autocomplete="off" />
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reg-celular">Celular</label>
+                <input class="input" id="reg-celular" inputmode="numeric" maxlength="9" placeholder="9 dígitos" autocomplete="tel" />
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reg-nombres">Nombres</label>
+                <input class="input" id="reg-nombres" placeholder="Tus nombres" autocomplete="given-name" />
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reg-apellidos">Apellidos</label>
+                <input class="input" id="reg-apellidos" placeholder="Tus apellidos" autocomplete="family-name" />
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field span-2">
+                <label class="field-label" for="reg-correo">Correo (opcional)</label>
+                <input class="input" id="reg-correo" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block mt-4" type="submit">Crear cuenta y continuar</button>
+            <p class="text-xs muted mt-4">Al crear tu cuenta aceptas que estos datos se guarden solo en este navegador con fines demostrativos.</p>
+          </form>
+
+          <!-- ADMISIÓN -->
+          <form class="auth-form" data-form="admision" id="form-admision" role="tabpanel" novalidate>
+            <div class="field">
+              <label class="field-label" for="cod-admision">Código de admisión</label>
+              <input class="input" id="cod-admision" placeholder="Ej. ADM-01" autocomplete="off" />
+              <span class="field-error" role="alert"></span>
+              <span class="field-hint">Código de demostración: ADM-01</span>
+            </div>
+            <button class="btn btn-primary btn-block mt-4" type="submit">Entrar al panel</button>
+            <p class="text-sm muted mt-4">El panel de admisión muestra ocupación, inasistencia y las citas registradas en este dispositivo.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var ui = CitaFacil.ui;
+      CitaFacil.store.cargar();
+      ui.mountShell("login");
+
+      var s = document.getElementById("p-shield");
+      var a = document.getElementById("p-access");
+      var l = document.getElementById("p-lock");
+      if (s) s.innerHTML = ui.icons.shield;
+      if (a) a.innerHTML = ui.icons.access;
+      if (l) l.innerHTML = ui.icons.lock;
+
+      CitaFacil.auth.init();
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
+        el.onclick = function (e) {
+          e.preventDefault();
+          var tab = el.dataset.goto;
+          Array.prototype.forEach.call(document.querySelectorAll(".segmented button"), function (b) {
+            if (b.dataset.tab === tab) b.click();
+          });
+        };
+      });
+    });
+  </script>
+</body>
+</html>

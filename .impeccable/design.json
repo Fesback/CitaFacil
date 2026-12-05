@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00.000Z",
+  "title": "Design System: CitaFácil",
+  "extensions": {
+    "colorMeta": {
+      "midnight-riser": { "role": "primary", "displayName": "Midnight Riser", "canonical": "#0a1d33", "tonalRamp": ["#050e1b", "#071528", "#0a1d33", "#0f2846", "#17365b", "#2b4a70", "#4a678a", "#7d93ad"] },
+      "enamel-ink": { "role": "primary", "displayName": "Enamel Ink", "canonical": "#0c2340", "tonalRamp": ["#06111f", "#081729", "#0c2340", "#132f52", "#1e4069", "#315a85", "#4f78a1", "#8099b8"] },
+      "aged-brass": { "role": "secondary", "displayName": "Aged Brass", "canonical": "#a97f3f", "tonalRamp": ["#3d2c14", "#5a4020", "#76552b", "#a97f3f", "#c19a5c", "#d3b380", "#e4cba5", "#f2e3ca"] },
+      "brass-light": { "role": "secondary", "displayName": "Brass Light", "canonical": "#d9bd80", "tonalRamp": ["#6b5526", "#8a6f37", "#a98b4b", "#c2a464", "#d9bd80", "#e5cfa2", "#efdfc2", "#f8f1e2"] },
+      "cool-porcelain": { "role": "neutral", "displayName": "Cool Porcelain", "canonical": "#e9ecec", "tonalRamp": ["#8f9999", "#a8b1b1", "#c3caca", "#d6dbdb", "#e9ecec", "#eef1f0", "#f3f5f5", "#f9fbfb"] },
+      "porcelain-white": { "role": "neutral", "displayName": "Porcelain White", "canonical": "#f7f9f8", "tonalRamp": ["#9aa4a1", "#b6bfbc", "#cfd6d3", "#e3e8e6", "#eff2f1", "#f7f9f8", "#fafcfb", "#feffff"] },
+      "line-verde": { "role": "tertiary", "displayName": "Line Verde", "canonical": "#1e8567", "tonalRamp": ["#0b3327", "#114a39", "#16614b", "#1a735b", "#1e8567", "#2fa07e", "#55bf9f", "#96e0c8"] },
+      "line-cobalto": { "role": "tertiary", "displayName": "Line Cobalto", "canonical": "#2b56d6", "tonalRamp": ["#101f4f", "#172f78", "#1f3fa0", "#254ac0", "#2b56d6", "#4a76e8", "#79a0f2", "#b3cbf9"] },
+      "line-escarlata": { "role": "tertiary", "displayName": "Line Escarlata", "canonical": "#cf2736", "tonalRamp": ["#4a0c12", "#6f121b", "#951a25", "#b5202e", "#cf2736", "#e04a58", "#ec7d87", "#f7b8be"] },
+      "danger": { "role": "tertiary", "displayName": "Cancellation Scar", "canonical": "#bf1f2f", "tonalRamp": ["#460a10", "#6a1018", "#8f1620", "#a81b29", "#bf1f2f", "#d43f4e", "#e5707c", "#f4b0b7"] },
+      "focus": { "role": "primary", "displayName": "Platform Focus", "canonical": "#ffc93c", "tonalRamp": ["#5c4709", "#866711", "#b0881a", "#d9a827", "#ffc93c", "#ffd566", "#ffe199", "#fff3cc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing hero headline only, max ~13ch per line." },
+      "headline": { "displayName": "Headline", "purpose": "Section and page titles." },
+      "title": { "displayName": "Title", "purpose": "Plate, step, and card headings." },
+      "body": { "displayName": "Body", "purpose": "Reading copy at 65-75ch." },
+      "label": { "displayName": "Signage Label", "purpose": "Short uppercase labels: fields, stations, status." },
+      "code": { "displayName": "Code", "purpose": "Appointment codes, times, and counters." }
+    },
+    "shadows": [
+      { "name": "resting-plate", "value": "0 1px 2px rgba(0,0,0,0.05), 0 6px 16px -10px rgba(0,0,0,0.18)", "purpose": "Default plate and subtle hover lift." },
+      { "name": "raised", "value": "0 2px 6px rgba(0,0,0,0.07), 0 20px 44px -22px rgba(0,0,0,0.28)", "purpose": "Ticket hover, dialogs, floating panels." },
+      { "name": "riser-drop", "value": "0 24px 60px -30px rgba(0,0,0,0.55)", "purpose": "Mobile navigation drawer." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default state transitions and lifts." },
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrances, line draw, stamp." },
+      { "name": "dur-1", "value": "140ms", "purpose": "Micro state changes." },
+      { "name": "dur-2", "value": "220ms", "purpose": "Standard transitions." },
+      { "name": "dur-3", "value": "380ms", "purpose": "View and step entrances." }
+    ],
+    "breakpoints": [
+      { "name": "nav", "value": "980px" },
+      { "name": "hero-booking", "value": "900px" },
+      { "name": "mid", "value": "820px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "compact", "value": "620px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Midnight enamel button for the single next action.",
+      "html": "<button class=\"ds-btn-primary\">Reservar mi cita</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; padding:0.72rem 1.25rem; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:1.05rem; font-weight:600; letter-spacing:0.02em; color:#fff; background:#0c2340; border:2px solid #0c2340; border-radius:6px; transition:transform 140ms cubic-bezier(0.22,1,0.36,1), box-shadow 220ms cubic-bezier(0.22,1,0.36,1), background 140ms ease; } .ds-btn-primary:hover { background:#0f2846; transform:translateY(-1px); box-shadow:0 1px 2px rgba(0,0,0,0.05), 0 6px 16px -10px rgba(0,0,0,0.18); } .ds-btn-primary:focus-visible { outline:3px solid #ffc93c; outline-offset:2px; } .ds-btn-primary:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary action on porcelain.",
+      "html": "<button class=\"ds-btn-ghost\">Ya tengo cuenta</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; padding:0.72rem 1.25rem; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:1.05rem; font-weight:600; letter-spacing:0.02em; color:#0c2340; background:transparent; border:2px solid rgba(12,35,64,0.4); border-radius:6px; transition:background 140ms ease, border-color 140ms ease, transform 140ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background:rgba(12,35,64,0.06); border-color:#0c2340; transform:translateY(-1px); } .ds-btn-ghost:focus-visible { outline:3px solid #ffc93c; outline-offset:2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Porcelain field with cobalt focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">DNI</span><input class=\"ds-input\" type=\"text\" placeholder=\"12345678\" /></label>",
+      "css": ".ds-field { display:flex; flex-direction:column; gap:0.4rem; } .ds-field-label { font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:0.82rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#3a4d63; } .ds-input { width:100%; padding:0.72rem 0.85rem; background:#f7f9f8; border:1.5px solid rgba(12,35,64,0.55); border-radius:6px; color:#0c2340; font-family:var(--font-sans, 'Barlow', sans-serif); font-size:1rem; transition:border-color 140ms ease, box-shadow 140ms ease; } .ds-input:hover { border-color:#0c2340; } .ds-input:focus { outline:none; border-color:#2b56d6; box-shadow:0 0 0 4px rgba(43,86,214,0.16); } .ds-input::placeholder { color:#58687a; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Signage link in the midnight riser header.",
+      "html": "<nav class=\"ds-navbar\"><a class=\"ds-nav-link\">Inicio</a><a class=\"ds-nav-link ds-nav-link--current\">Reservar</a></nav>",
+      "css": ".ds-navbar { display:inline-flex; align-items:center; gap:0.35rem; padding:0.5rem; background:#0a1d33; border-radius:10px; } .ds-nav-link { font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:1rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#b7c4d4; padding:0.55rem 0.85rem; border-radius:6px; text-decoration:none; position:relative; transition:color 140ms ease, background 140ms ease; } .ds-nav-link:hover { color:#f2eee3; background:rgba(242,238,227,0.08); } .ds-nav-link--current { color:#f2eee3; } .ds-nav-link--current::after { content:''; position:absolute; left:0.85rem; right:0.85rem; bottom:0.2rem; height:3px; border-radius:2px; background:#d9bd80; } .ds-nav-link:focus-visible { outline:3px solid #ffc93c; outline-offset:2px; }"
+    },
+    {
+      "name": "Specialty Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Line selector chip with a colored dot; inverts to ink when selected.",
+      "html": "<button class=\"ds-chip\"><span class=\"ds-dot\" style=\"--chip-color:#1e8567\"></span>Medicina general</button><button class=\"ds-chip ds-chip--on\" aria-pressed=\"true\"><span class=\"ds-dot\"></span>Odontología</button>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; gap:0.5rem; padding:0.4rem 0.75rem; border-radius:999px; border:1.5px solid rgba(12,35,64,0.28); background:#f7f9f8; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:0.92rem; font-weight:600; letter-spacing:0.03em; color:#0c2340; cursor:pointer; transition:border-color 140ms ease, background 140ms ease, color 140ms ease; } .ds-chip:hover { border-color:#0c2340; } .ds-dot { width:10px; height:10px; border-radius:50%; background:var(--chip-color, #0c2340); } .ds-chip--on { background:#0c2340; border-color:#0c2340; color:#fff; } .ds-chip--on .ds-dot { background:#fff; box-shadow:0 0 0 2px #0c2340; } .ds-chip:focus-visible { outline:3px solid #ffc93c; outline-offset:2px; }"
+    },
+    {
+      "name": "Enamel Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Crisp porcelain card with ink border and brass hairline seam.",
+      "html": "<article class=\"ds-plate\"><h3 class=\"ds-plate-title\">Medicina general</h3><p class=\"ds-plate-body\">Atención primaria para consultas, controles y certificados.</p></article>",
+      "css": ".ds-plate { position:relative; background:#f7f9f8; border:2px solid #0c2340; border-radius:10px; padding:1.5rem; box-shadow:0 1px 2px rgba(0,0,0,0.05), 0 6px 16px -10px rgba(0,0,0,0.18); } .ds-plate::before { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:#a97f3f; opacity:0.9; } .ds-plate-title { margin:0 0 0.35rem; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:1.375rem; font-weight:600; line-height:1.15; color:#0c2340; } .ds-plate-body { margin:0; font-family:var(--font-sans, 'Barlow', sans-serif); font-size:0.95rem; line-height:1.6; color:#3a4d63; }"
+    },
+    {
+      "name": "Appointment Ticket",
+      "kind": "custom",
+      "description": "Perforated, line-colored ticket that can be stamped as cancelled instead of removed.",
+      "html": "<article class=\"ds-ticket\" style=\"--tick:#cf2736\"><span class=\"ds-ticket-band\"></span><div class=\"ds-ticket-inner\"><div class=\"ds-ticket-head\"><span class=\"ds-ticket-line\"><span class=\"ds-ticket-dot\"></span>Ginecología</span><code class=\"ds-ticket-code\">CF-1002</code></div><div class=\"ds-ticket-body\"><div><span class=\"ds-k\">Fecha</span><span class=\"ds-v\">12 mar</span></div><div><span class=\"ds-k\">Hora</span><span class=\"ds-v\">09:20</span></div><div><span class=\"ds-k\">Médico</span><span class=\"ds-v\">Dra. Ríos</span></div></div><div class=\"ds-ticket-foot\"><span class=\"ds-ticket-status\">Confirmada</span></div></div></article>",
+      "css": ".ds-ticket { position:relative; display:grid; grid-template-columns:8px 1fr; background:#f7f9f8; border:2px solid #0c2340; border-radius:10px; overflow:hidden; } .ds-ticket-band { background:var(--tick, #0c2340); } .ds-ticket-inner { padding:1rem 1.5rem; } .ds-ticket-head { display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; padding-bottom:0.7rem; border-bottom:1px solid rgba(12,35,64,0.14); } .ds-ticket-line { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-weight:600; font-size:1.05rem; color:#0c2340; } .ds-ticket-dot { width:11px; height:11px; border-radius:50%; background:var(--tick, #0c2340); } .ds-ticket-code { font-family:var(--font-mono, 'Roboto Mono', monospace); font-size:0.8rem; color:#3a4d63; background:#dbe0e0; padding:0.2rem 0.5rem; border-radius:3px; } .ds-ticket-body { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0.75rem; padding-top:0.85rem; } .ds-k { display:block; font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:#58687a; } .ds-v { display:block; font-family:var(--font-sans, 'Barlow', sans-serif); font-size:0.98rem; font-weight:600; color:#0c2340; } .ds-ticket-foot { margin-top:1rem; padding-top:0.8rem; border-top:2px dashed rgba(12,35,64,0.22); } .ds-ticket-status { font-family:var(--font-cond, 'Barlow Condensed', sans-serif); font-weight:700; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; color:#1e8567; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Porcelain Enamel Wayfinding",
+    "overview": "CitaFácil treats a primary-care appointment as a journey along one clearly named line. The interface is a porcelain-enamel transit system: a cool, pale ground; a midnight-navy structure; raised station plates with brass hairline seams; and six saturated line inks that appear only where they mean state. The mood is civic, ordered, and quietly confident — a health centre where booking feels as legible as reading a metro map. Density is calm and operational. Nothing competes for attention with the next step. Type splits by job: condensed signage for labels and display, humanist Barlow for reading, monospace only for codes and times. Depth comes from flat plates, crisp 2px ink borders, and neutral shadows — never from glow or glass. The ticket is the emotional payoff: a perforated, stamped object you hold, and when a cita is cancelled the ticket is struck rather than deleted. This world deliberately rejects the generic soft-teal health card and the dashboard of interchangeable rounded rectangles. It also rejects warm cream/beige paper — the ground is cool porcelain, not editorial parchment.",
+    "keyCharacteristics": [
+      "Cool porcelain ground with midnight-navy ink structure.",
+      "Wayfinding as the core metaphor: lines, stations, tickets, departures boards.",
+      "Line inks reserved for state and selection, never decoration.",
+      "Signage typography (condensed) separated from reading and code type.",
+      "Flat enamel plates, 2px ink borders, brass 1px seams, neutral shadows.",
+      "Purposeful, state-driven motion; full reduced-motion fallbacks."
+    ],
+    "rules": [
+      { "name": "The Line-Ink Rarity Rule", "body": "Line inks are state and selection vocabulary only. Never use them as decorative fills, gradients, or large backgrounds. Their rarity is what makes them read as meaning.", "section": "colors" },
+      { "name": "The Cool-Porcelain Rule", "body": "The ground is always cool porcelain (#e9ecec) or porcelain white (#f7f9f8). Warm cream, beige, and parchment are banned.", "section": "colors" },
+      { "name": "The No-Gray-On-Color Rule", "body": "Text on midnight or on any line ink is pure white (#ffffff). Never place a pale gray (like Cool Porcelain) as text on a saturated fill.", "section": "colors" },
+      { "name": "The Signage/Reading Split Rule", "body": "Use condensed type for signage and display, Barlow for prose, mono for codes and times. Never set a paragraph in condensed type.", "section": "typography" },
+      { "name": "The Short-Caps Rule", "body": "Uppercase is reserved for labels of roughly 24 characters or fewer. Buttons, body copy, disclosure summaries, and any long passage stay sentence case.", "section": "typography" },
+      { "name": "The Neutral-Shadow Rule", "body": "Every shadow is neutral black. No green, blue, or brass glow — chromatic glow is an anti-pattern from the generic health-app world.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep line inks reserved for state and selection; let them appear on ≤10% of any screen.",
+      "Do use pure white (#ffffff) for text on midnight and on line inks.",
+      "Do keep plates flat at rest, with a 2px ink border and a single brass hairline seam.",
+      "Do use condensed type for signage labels and Barlow for reading; mono for codes and times.",
+      "Do preserve the cancelled ticket in place with a stamp so the user sees what changed.",
+      "Do ship a reduced-motion fallback for every hero and step animation."
+    ],
+    "donts": [
+      "Don't use warm cream, beige, or parchment grounds — the ground is cool porcelain.",
+      "Don't set buttons, body copy, or long labels in uppercase.",
+      "Don't add chromatic glow, gradient shadows, or colored halos to components.",
+      "Don't use a pulsing or green \"live\" dot for data that is not live.",
+      "Don't place pale gray text on saturated fills.",
+      "Don't use line inks as decorative stripes, borders, or large background fills."
+    ]
+  }
+}

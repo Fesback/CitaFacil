@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1d33" />
+  <title>CitaFácil · Mis citas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main id="contenido" class="site-main">
+    <div class="container section-tight">
+      <div class="row row-between row-wrap mb-5" style="align-items:flex-end">
+        <div>
+          <h1>Mis citas</h1>
+        </div>
+        <a class="btn btn-primary" href="reservar.html" id="btn-nueva"></a>
+      </div>
+
+      <div class="reserve-grid">
+        <div>
+          <div class="plate plate-pad mb-4" style="--plate-line:var(--l-cobalto)">
+            <div class="row row-between row-wrap" style="align-items:flex-end">
+              <div class="field" style="flex:1;min-width:220px">
+                <label class="field-label" for="busca-citas">Buscar por DNI o código</label>
+                <input class="input" id="busca-citas" type="search" placeholder="DNI o código de cita" autocomplete="off" />
+              </div>
+              <span class="badge badge-ok" id="conteo-citas" style="margin-bottom:.5rem">0 citas</span>
+            </div>
+          </div>
+          <div id="lista-citas" aria-live="polite"></div>
+        </div>
+
+        <aside class="reserve-aside">
+          <div class="plate plate-pad ticked" style="--plate-line:var(--l-ambar)">
+            <h2 style="margin:0 0 .7rem;font-size:1.35rem">Tu ticket, siempre claro</h2>
+            <ul class="stack stack-3 text-sm" style="color:var(--ink-2)">
+              <li class="row" style="align-items:flex-start;gap:.5rem"><span style="color:var(--ok)">•</span> Busca por tu DNI o el código de tu cita.</li>
+              <li class="row" style="align-items:flex-start;gap:.5rem"><span style="color:var(--ok)">•</span> Cada cita activa muestra fecha, hora y profesional.</li>
+              <li class="row" style="align-items:flex-start;gap:.5rem"><span style="color:var(--ok)">•</span> Al cancelar, el cupo vuelve a estar disponible.</li>
+            </ul>
+            <div class="divider"></div>
+            <p class="text-xs muted">Cuentas de prueba para buscar: 12345678, 87654321, 11223344.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+        <span>CitaFácil · Sede Central · Datos simulados</span>
+        <span>WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/miscitas.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var store = CitaFacil.store;
+      var ui = CitaFacil.ui;
+      store.cargar();
+      if (!ui.requireAuth("paciente")) return;
+      ui.mountShell("mis-citas");
+
+      var nueva = document.getElementById("btn-nueva");
+      if (nueva) nueva.innerHTML = ui.icons.plus + " Reservar cita";
+
+      CitaFacil.misCitas.init();
+      ui.announce("Mis citas. Busca por DNI o código y cancela las que ya no necesites.");
+    });
+  </script>
+</body>
+</html>

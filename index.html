@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1d33" />
+  <meta name="description" content="CitaFácil: reserva tu cita en el centro de salud de forma clara, accesible y en pocos pasos." />
+  <title>CitaFácil · Tu salud, en línea y a tiempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main id="contenido" class="site-main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-map" aria-hidden="true">
+        <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+            <path class="net-line" style="--dash:1500" d="M-20 150 H240 L300 210 H620 L690 140 H1200" stroke="#2b56d6" />
+            <path class="net-line" style="--dash:1400" d="M-20 470 H180 L260 390 H520 L600 470 H900 L980 390 H1220" stroke="#1e8567" />
+            <path class="net-line" style="--dash:1300" d="M150 -20 V120 L230 200 V360 L300 430 V640" stroke="#cf2736" />
+            <path class="net-line" style="--dash:1200" d="M760 -20 V180 L700 240 V420 L760 480 V640" stroke="#b57800" />
+            <path class="net-line" style="--dash:1500" d="M980 -20 V160 L900 240 V520 L980 600 V640" stroke="#7a3fa0" />
+          </g>
+          <g fill="#0a1d33" stroke="#f2eee3" stroke-width="4">
+            <circle class="net-station" cx="300" cy="210" r="11" />
+            <circle class="net-station" cx="620" cy="210" r="11" />
+            <circle class="net-station" cx="260" cy="390" r="11" />
+            <circle class="net-station" cx="600" cy="470" r="11" />
+            <circle class="net-station" cx="760" cy="240" r="11" />
+            <circle class="net-station" cx="980" cy="390" r="11" />
+          </g>
+          <g fill="none" stroke="#d9bd80" stroke-width="3" opacity="0.8">
+            <circle cx="300" cy="210" r="22" />
+            <circle cx="600" cy="470" r="22" />
+          </g>
+        </svg>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">Tu salud, <em>en línea</em> y a tiempo.</h1>
+          <p class="hero-lead">Reserva, cambia o cancela tu cita en pocos pasos. Una ruta clara, sin colas y pensada para todas las personas.</p>
+          <div class="hero-actions">
+            <a class="btn btn-brass btn-lg" href="login.html?next=reservar.html">Reservar mi cita</a>
+            <a class="btn btn-on-riser btn-lg" href="login.html?next=mis-citas.html">Ya tengo cuenta</a>
+          </div>
+          <p class="hero-note"><span id="hero-note-ico"></span> Accesible (WCAG 2.2 AA) · Datos simulados con fines académicos</p>
+        </div>
+        <aside class="departures" aria-label="Próximas salidas de citas">
+          <div class="departures-head">
+            <span class="dt">Próximas salidas</span>
+            <span class="live">Cupos de hoy</span>
+          </div>
+          <div id="departures-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section container">
+      <div class="section-head">
+        <h2>Reservar es seguir una línea</h2>
+        <p>Tres estaciones, un destino: tu cita. Sin pasos ocultos ni formularios interminables.</p>
+      </div>
+      <div class="route">
+        <div class="route-step" style="--step-color:var(--l-verde)">
+          <div class="route-head"><span class="route-num" aria-hidden="true">1</span><h3>Elige tu línea</h3></div>
+          <p>Selecciona la especialidad que necesitas entre nuestras líneas de atención.</p>
+        </div>
+        <div class="route-step" style="--step-color:var(--l-cobalto)">
+          <div class="route-head"><span class="route-num" aria-hidden="true">2</span><h3>Escoge día y hora</h3></div>
+          <p>Mira los cupos disponibles en tiempo real y reserva el horario que te acomode.</p>
+        </div>
+        <div class="route-step" style="--step-color:var(--l-ambar)">
+          <div class="route-head"><span class="route-num" aria-hidden="true">3</span><h3>Recibe tu ticket</h3></div>
+          <p>Confirma y obtén tu código de cita. Podrás cancelarla cuando quieras.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section class="section container" style="padding-top:0">
+      <div class="section-head">
+        <h2>Líneas de atención</h2>
+        <p>Cada color es una especialidad. Toca una para empezar tu reserva.</p>
+      </div>
+      <div class="line-list" id="line-list"></div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="section container" style="padding-top:0">
+      <div class="grid grid-2">
+        <div class="plate plate-pad-lg ticked" style="--plate-line:var(--l-cobalto)">
+          <h3 style="margin:0 0 .5rem">Tu cita, siempre a la vista</h3>
+          <p class="muted" style="font-size:var(--fs-sm)">Cada reserva genera un ticket con código único. Puedes revisar el estado, la fecha y el profesional en cualquier momento desde Mis citas, y cancelar liberando el cupo.</p>
+        </div>
+        <div class="plate plate-pad-lg ticked" style="--plate-line:var(--l-ambar)">
+          <h3 style="margin:0 0 .5rem">Diseñada para todas las personas</h3>
+          <p class="muted" style="font-size:var(--fs-sm)">Letra grande, alto contraste y lectura en voz alta siempre a un toque. Navegación por teclado, foco visible y mensajes claros en cada paso.</p>
+          <button class="btn btn-ghost btn-sm mt-4" data-open-a11y>Abrir opciones de accesibilidad</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name" style="font-size:1.5rem">CitaFácil</span>
+          <p>Reserva de citas del Centro de Salud de Primer Nivel. Proyecto académico con datos simulados; no sustituye la atención real.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navegar</h4>
+            <a href="index.html">Inicio</a>
+            <a href="reservar.html">Reservar cita</a>
+            <a href="mis-citas.html">Mis citas</a>
+          </div>
+          <div class="footer-col">
+            <h4>Acceso</h4>
+            <a href="login.html">Ingresar</a>
+            <a href="login.html#registro">Crear cuenta</a>
+            <a href="login.html?rol=admision">Admisión</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>CitaFácil · Sede Central · Lima, Perú</span>
+        <span>Datos simulados · WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var store = CitaFacil.store;
+      var ui = CitaFacil.ui;
+      store.cargar();
+      ui.mountShell("inicio");
+
+      var note = document.getElementById("hero-note-ico");
+      if (note) note.innerHTML = ui.icons.shield;
+
+      // Specialties list
+      var list = document.getElementById("line-list");
+      if (list) {
+        list.innerHTML = CitaFacil.data.ESPECIALIDADES.map(function (e) {
+          return (
+            '<a class="line-list-row" href="login.html?next=reservar.html" style="--line-color:' + e.color + '">' +
+            '<span class="swatch"></span>' +
+            '<span class="line-badge">' + ui.esc(e.inicial) + "</span>" +
+            '<span class="line-info"><h3>' + ui.esc(e.nombre) + "</h3><p>" + ui.esc(e.desc) + "</p></span>" +
+            '<span class="line-arrow">' + ui.icons.arrowR + "</span></a>"
+          );
+        }).join("");
+      }
+
+      // Departures widget
+      var dep = document.getElementById("departures-list");
+      if (dep) {
+        var fecha = CitaFacil.data.toISO(CitaFacil.data.proximasFechas(1)[0]);
+        var rows = [];
+        CitaFacil.data.ESPECIALIDADES.slice(0, 4).forEach(function (e) {
+          var slots = CitaFacil.data.slots(fecha, e.id);
+          for (var i = 0; i < slots.length; i++) {
+            var disp = store.cuposDisponibles(e.id, fecha, slots[i].hora, slots[i].sinteticos);
+            if (disp > 0) {
+              rows.push({ color: e.color, nombre: e.nombre, hora: slots[i].hora, cupos: disp });
+              break;
+            }
+          }
+        });
+        dep.innerHTML = rows.map(function (r) {
+          return (
+            '<div class="departure-row" style="--line-color:' + r.color + '">' +
+            '<span class="d-time">' + r.hora + "</span>" +
+            '<span class="d-name"><span class="dot"></span>' + ui.esc(r.nombre) + "</span>" +
+            '<span class="d-cupos">' + r.cupos + " cupos</span></div>"
+          );
+        }).join("");
+      }
+
+      // Accessibility shortcut button in trust section
+      Array.prototype.forEach.call(document.querySelectorAll("[data-open-a11y]"), function (b) {
+        b.onclick = function () {
+          var p = document.getElementById("a11y-panel");
+          var o = document.getElementById("a11y-open");
+          if (p) p.hidden = false;
+          if (o) o.setAttribute("aria-expanded", "true");
+        };
+      });
+    });
+  </script>
+</body>
+</html>

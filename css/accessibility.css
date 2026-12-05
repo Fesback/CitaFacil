@@ -1,0 +1,116 @@
+/* ============================================================
+   Accessibility — letter size, high contrast, focus, motion
+   ============================================================ */
+
+/* Larger type — scales the whole scale via root */
+html.a11y-grande {
+  font-size: 112.5%;
+}
+
+html.a11y-grande .hero-title {
+  max-width: 12ch;
+}
+
+/* High contrast theme */
+body.a11y-contraste {
+  --enamel: #000000;
+  --enamel-deep: #000000;
+  --porcelain: #000000;
+  --porcelain-2: #0a0a0a;
+  --riser: #000000;
+  --riser-2: #000000;
+  --riser-3: #111111;
+  --ink: #ffffff;
+  --ink-2: #ffffff;
+  --ink-3: #ffec00;
+  --on-riser: #ffffff;
+  --on-riser-dim: #ffffff;
+  --on-riser-faint: #ffec00;
+  --brass: #ffec00;
+  --brass-2: #ffec00;
+  --brass-soft: rgba(255, 236, 0, 0.4);
+  --ok: #00ff87;
+  --warn: #ffec00;
+  --danger: #ff5a5a;
+  --info: #66b3ff;
+  --focus: #ffec00;
+  --hair: 1px solid rgba(255, 255, 255, 0.5);
+  --hair-light: 1px solid rgba(255, 255, 255, 0.5);
+  --bd-ink: 2px solid #ffffff;
+  --bd-ink-soft: 2px solid #ffffff;
+  background: #000;
+  color: #fff;
+}
+body.a11y-contraste a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.a11y-contraste .btn {
+  border-width: 3px;
+}
+body.a11y-contraste .btn-primary {
+  --btn-bg: #ffec00;
+  --btn-fg: #000;
+  border-color: #ffec00;
+}
+body.a11y-contraste .btn-primary:hover {
+  --btn-bg: #ffe600;
+  --btn-fg: #000;
+}
+body.a11y-contraste .btn-brass {
+  --btn-bg: #ffec00;
+  --btn-fg: #000;
+  border-color: #ffec00;
+}
+body.a11y-contraste .btn-ghost {
+  --btn-fg: #fff;
+  border-color: #fff;
+}
+body.a11y-contraste .plate,
+body.a11y-contraste .ticket,
+body.a11y-contraste .kpi,
+body.a11y-contraste .board,
+body.a11y-contraste .route,
+body.a11y-contraste .line-list,
+body.a11y-contraste .chart-plate,
+body.a11y-contraste .filter-bar,
+body.a11y-contraste .data-table {
+  border-width: 2px;
+}
+body.a11y-contraste .app-header::after,
+body.a11y-contraste .site-footer {
+  border-image: none;
+}
+body.a11y-contraste .hero-map,
+body.a11y-contraste .auth-map {
+  display: none;
+}
+body.a11y-contraste .stamp {
+  color: #ff5a5a;
+  border-color: #ff5a5a;
+}
+
+/* Visually-hidden live region */
+#region-anuncios {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Keep focus always obvious on dark chrome */
+.app-header :focus-visible,
+.drawer :focus-visible,
+.site-footer :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Reduced motion already handled in motion.css; reinforce transitions */
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: none;
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1d33" />
+  <title>CitaFácil · Reservar cita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main id="contenido" class="site-main">
+    <div class="container section-tight">
+      <div class="row row-between row-wrap mb-5" style="align-items:flex-end">
+        <div>
+          <h1>Reservar cita</h1>
+        </div>
+        <span class="badge badge-ok" id="badge-sesion"></span>
+      </div>
+
+      <div class="journey" id="journey" aria-label="Progreso de la reserva">
+        <div class="station is-active" data-step="1">
+          <div class="station-dot">1</div>
+          <div class="station-name">Paciente y línea</div>
+        </div>
+        <div class="station" data-step="2">
+          <div class="station-dot">2</div>
+          <div class="station-name">Día y hora</div>
+        </div>
+        <div class="station" data-step="3">
+          <div class="station-dot">3</div>
+          <div class="station-name">Confirmación</div>
+        </div>
+      </div>
+
+      <div class="reserve-grid mt-5">
+        <div>
+          <div id="reserva-panel" aria-live="polite"></div>
+          <div class="reserve-actions" id="reserva-nav">
+            <button class="btn btn-ghost" id="btn-atras" type="button" hidden>Atrás</button>
+            <button class="btn btn-primary" id="btn-siguiente" type="button">Continuar</button>
+          </div>
+        </div>
+        <aside class="reserve-aside">
+          <div class="plate plate-pad ticked" style="--plate-line:var(--brass)">
+            <h2 style="margin:0 0 .6rem;font-size:1.35rem">Tu ruta</h2>
+            <div id="resumen-parcial"></div>
+            <p class="text-xs muted mt-4">Revisarás todo antes de confirmar. Nada se reserva hasta el último paso.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+        <span>CitaFácil · Sede Central · Datos simulados</span>
+        <span>¿Necesitas ayuda? Usa el botón de accesibilidad en la barra superior.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/reservar.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var store = CitaFacil.store;
+      var ui = CitaFacil.ui;
+      store.cargar();
+      if (!ui.requireAuth("paciente")) return;
+      ui.mountShell("reservar");
+
+      var badge = document.getElementById("badge-sesion");
+      var u = store.getUsuario();
+      if (badge && u) badge.innerHTML = ui.icons.check + " Sesión de " + ui.esc(u.nombres || u.nombre);
+
+      CitaFacil.reservar.init();
+      ui.announce("Asistente de reserva. Estación 1 de 3: elige tu línea de atención.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* ============================================================
+   CitaFácil — Porcelain Enamel Wayfinding
+   Tokens: ground, ink, line inks, type, space, elevation
+   ============================================================ */
+:root {
+  /* Ground / surfaces — cool porcelain, not warm cream */
+  --enamel: #e9ecec;
+  --enamel-deep: #dbe0e0;
+  --porcelain: #f7f9f8;
+  --porcelain-2: #eef1f0;
+  --riser: #0a1d33;
+  --riser-2: #0f2846;
+  --riser-3: #17365b;
+
+  /* Ink */
+  --ink: #0c2340;
+  --ink-2: #3a4d63;
+  --ink-3: #58687a;
+  --on-riser: #f2eee3;
+  --on-riser-dim: #b7c4d4;
+  --on-riser-faint: #7d8ea3;
+
+  /* Metal */
+  --brass: #a97f3f;
+  --brass-2: #d9bd80;
+  --brass-soft: rgba(169, 127, 63, 0.28);
+
+  /* Line inks (state / selection vocabulary) */
+  --l-verde: #1e8567;
+  --l-cobalto: #2b56d6;
+  --l-escarlata: #cf2736;
+  --l-ambar: #b57800;
+  --l-purpura: #7a3fa0;
+  --l-cian: #0d7d92;
+
+  /* Semantic */
+  --ok: #1e8567;
+  --warn: #a86a00;
+  --danger: #bf1f2f;
+  --info: #2b56d6;
+  --focus: #ffc93c;
+
+  /* Type */
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-cond: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 2.875rem;
+  --fs-display: clamp(2.6rem, 6.4vw, 4.6rem);
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  /* Radius — enamel plates stay crisp */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* Lines */
+  --bd-ink: 2px solid var(--ink);
+  --bd-ink-soft: 1.5px solid rgba(12, 35, 64, 0.55);
+  --hair: 1px solid rgba(12, 35, 64, 0.14);
+  --hair-light: 1px solid rgba(242, 238, 227, 0.16);
+
+  /* Elevation — neutral, no chromatic glow */
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px -10px rgba(0, 0, 0, 0.18);
+  --sh-2: 0 2px 6px rgba(0, 0, 0, 0.07), 0 20px 44px -22px rgba(0, 0, 0, 0.28);
+  --sh-riser: 0 24px 60px -30px rgba(0, 0, 0, 0.55);
+
+  /* Layout */
+  --maxw: 1180px;
+  --header-h: 66px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+}

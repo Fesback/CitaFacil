@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1d33" />
+  <title>CitaFácil · Panel de admisión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <main id="contenido" class="site-main">
+    <div class="container container-wide section-tight">
+      <div class="dash-head">
+        <div>
+          <h1>Panel de admisión</h1>
+          <span class="synthetic-tag" id="tag-sim"></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-restaurar" type="button">Restaurar datos demo</button>
+      </div>
+
+      <!-- Real local data -->
+      <div class="live-strip">
+        <div class="live-stat">
+          <span id="ls-ico-activas"></span>
+          <div><div class="ls-num" id="ls-activas">0</div><div class="ls-label">Citas activas · este dispositivo</div></div>
+        </div>
+        <div class="live-stat">
+          <span id="ls-ico-cancel"></span>
+          <div><div class="ls-num" id="ls-canceladas">0</div><div class="ls-label">Citas anuladas</div></div>
+        </div>
+        <div class="live-stat">
+          <span id="ls-ico-cuentas"></span>
+          <div><div class="ls-num" id="ls-cuentas">0</div><div class="ls-label">Cuentas registradas</div></div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="field">
+          <label class="field-label" for="filtro-mes">Mes</label>
+          <select class="select" id="filtro-mes"><option value="todos">Todos</option></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="filtro-esp">Línea / especialidad</label>
+          <select class="select" id="filtro-esp"><option value="todas">Todas</option></select>
+        </div>
+        <p class="text-xs muted" style="flex-basis:100%;margin-top:.2rem">Los indicadores analíticos son <strong>sintéticos</strong>. Los contadores superiores y la tabla de citas sí provienen de tu <code>localStorage</code>.</p>
+      </div>
+
+      <!-- KPIs -->
+      <h2 class="section-title">Indicadores</h2>
+      <div class="grid grid-4 mb-4">
+        <div class="kpi" style="--kpi-color:var(--l-verde)">
+          <div class="kpi-label">Ocupación de cupos</div>
+          <div class="kpi-value" id="kpi-ocupacion">--</div>
+          <div class="kpi-meta"><span class="kpi-flag ok" id="kpi-ocupacion-flag">—</span> Meta ≥ 85%</div>
+        </div>
+        <div class="kpi" style="--kpi-color:var(--l-escarlata)">
+          <div class="kpi-label">Tasa de inasistencia</div>
+          <div class="kpi-value" id="kpi-inasistencia">--</div>
+          <div class="kpi-meta"><span class="kpi-flag ok" id="kpi-inasistencia-flag">—</span> Meta ≤ 10%</div>
+        </div>
+        <div class="kpi" style="--kpi-color:var(--l-ambar)">
+          <div class="kpi-label">Reservas presenciales</div>
+          <div class="kpi-value" id="kpi-presencial">--</div>
+          <div class="kpi-meta"><span class="kpi-flag ok" id="kpi-presencial-flag">—</span> Mínimo ≥ 30%</div>
+        </div>
+        <div class="kpi" style="--kpi-color:var(--l-cobalto)">
+          <div class="kpi-label">Citas en este dispositivo</div>
+          <div class="kpi-value" id="kpi-local">--</div>
+          <div class="kpi-meta"><span class="kpi-flag ok" id="kpi-local-flag">—</span> localStorage</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-2">
+        <div class="chart-plate">
+          <h3 id="chart-esp-title">Reservas digitales vs. presenciales</h3>
+          <div class="canvas-box"><canvas id="chart-especialidades" aria-label="Gráfico de barras de reservas digitales y presenciales por especialidad" role="img"></canvas></div>
+        </div>
+        <div class="chart-plate">
+          <h3>Evolución semanal · ocupación e inasistencia</h3>
+          <div class="canvas-box"><canvas id="chart-evolucion" aria-label="Gráfico de líneas de ocupación e inasistencia por semana" role="img"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Local appointments (real localStorage) -->
+      <section class="mt-6">
+        <div class="row row-between row-wrap mb-4" style="align-items:flex-end">
+          <div>
+            <h2 style="font-size:1.6rem">Citas registradas en este navegador</h2>
+            <p class="text-xs muted" style="margin-top:.25rem">Datos reales leídos desde <code>localStorage</code>.</p>
+          </div>
+          <span class="badge badge-ok" id="conteo-citas-dash">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Código</th><th>Paciente</th><th>Especialidad</th><th>Fecha</th><th>Hora</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tbody-citas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Analytics table (synthetic) -->
+      <section class="mt-5">
+        <details class="disclosure">
+          <summary>Ver analítica detallada (tabla sintética)</summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Semana</th><th>Mes</th><th>Especialidad</th><th>Digitales</th><th>Presenciales</th><th>Ocupación</th><th>Inasistencia</th></tr>
+                </thead>
+                <tbody id="tbody-analitica"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container-wide">
+      <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+        <span>CitaFácil · Panel de admisión · Datos simulados con fines académicos</span>
+        <span>WCAG 2.2 AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var store = CitaFacil.store;
+      var ui = CitaFacil.ui;
+      store.cargar();
+      if (!ui.requireAuth("admision")) return;
+      ui.mountShell("dashboard");
+
+      var tag = document.getElementById("tag-sim");
+      if (tag) tag.innerHTML = ui.icons.info + " Datos simulados · fines académicos";
+
+      var icons = {
+        "ls-ico-activas": ui.icons.ticket,
+        "ls-ico-cancel": ui.icons.close,
+        "ls-ico-cuentas": ui.icons.users
+      };
+      Object.keys(icons).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = icons[id];
+      });
+
+      CitaFacil.dashboard.init();
+      ui.announce("Panel de admisión. Datos sintéticos y citas guardadas en este dispositivo.");
+    });
+  </script>
+</body>
+</html>
